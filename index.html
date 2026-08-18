@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Conecta Melhor Idade - Acesso Rápido</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #F4F6F9;
+            --text-color: #1A1A1A;
+            --card-bg: #FFFFFF;
+            --btn-whatsapp: #25D366;
+            --btn-meet: #1A73E8;
+            --btn-help: #E53935;
+            --btn-text: #FFFFFF;
+            --base-font-size: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--base-font-size);
+            line-height: 1.6;
+            padding: 20px;
+            transition: font-size 0.3s ease;
+        }
+
+        header {
+            background-color: #0D47A1;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Barra de Acessibilidade */
+        .accessibility-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .btn-access {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-access:hover {
+            background-color: #555;
+        }
+
+        /* Grade de Botões Principais */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            border: 3px solid transparent;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #0D47A1;
+        }
+
+        .card i {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--btn-text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .btn-whatsapp { background-color: var(--btn-whatsapp); }
+        .btn-meet { background-color: var(--btn-meet); }
+        .btn-help { background-color: var(--btn-help); }
+
+        .btn-action:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.7em;
+            color: #666;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+
+        /* Alerta de Ajuda (Modal Simples) */
+        #help-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #FFF9C4;
+            border: 4px solid #FBC02D;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        #help-message h3 { font-size: 1.5em; color: #D32F2F; margin-bottom: 15px; }
+        
+        .btn-close {
+            margin-top: 20px;
+            background: #333;
+            color: white;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><i class="fa-solid fa-heart-pulse"></i> Conecta Melhor Idade</h1>
+        <p class="subtitle">Painel de Acesso Rápido para Videochamadas</p>
+    </header>
+
+    <div class="accessibility-bar">
+        <button class="btn-access" onclick="mudarFonte(2)"><i class="fa-solid fa-magnifying-glass-plus"></i> Aumentar Letra</button>
+        <button class="btn-access" onclick="mudarFonte(-2)"><i class="fa-solid fa-magnifying-glass-minus"></i> Diminuir Letra</button>
+        <button class="btn-access" onclick="lerTela()"><i class="fa-solid fa-volume-high"></i> Ouvir Instruções</button>
+    </div>
+
+    <main class="grid-container">
+        
+        <div class="card">
+            <i class="fa-brands fa-whatsapp" style="color: var(--btn-whatsapp);"></i>
+            <h2>Falar com a Família</h2>
+            <a href="https://wa.me/?text=Olá!%20Estou%20usando%20o%20painel%20da%20Casa%20de%20Repouso%20para%20falar%20com%20você!" target="_blank" class="btn-action btn-whatsapp">
+                <i class="fa-solid fa-video"></i> Ligar no WhatsApp
+            </a>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-users-viewfinder" style="color: var(--btn-meet);"></i>
+            <h2>Sala de Reunião</h2>
+            <a href="https://meet.google.com/new" target="_blank" class="btn-action btn-meet">
+                <i class="fa-solid fa-camera"></i> Entrar no Meet
+            </a>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-bell" style="color: var(--btn-help);"></i>
+            <h2>Preciso de Auxílio</h2>
+            <button onclick="chamarAjuda()" class="btn-action btn-help">
+                <i class="fa-solid fa-hand-holding-heart"></i> Chamar Cuidador
+            </button>
+        </div>
+
+    </main>
+
+    <div id="help-message">
+        <h3><i class="fa-solid fa-triangle-exclamation"></i> Cuidador Acionado!</h3>
+        <p>Por favor, aguarde um momento. Um cuidador da instituição já foi chamado para auxiliar você com o aparelho.</p>
+        <button class="btn-close" onclick="fecharAjuda()">Entendi</button>
+    </div>
+
+    <footer>
+        <p><strong>Projeto de Atividade Extensionista II - UNINTER</strong></p>
+        <p>Desenvolvido para inclusão digital de residentes na Casa de Repouso da Melhor Idade (Vila Prudente - SP)</p>
+        <p>Aluno: Luis Henrique Martins | Curso: Análise e Desenvolvimento de Sistemas</p>
+    </footer>
+
+    <script>
+        let tamanhoAtual = 22;
+
+        // Função para alterar o tamanho da fonte (Acessibilidade)
+        function mudarFonte(mudanca) {
+            tamanhoAtual += mudanca;
+            if (tamanhoAtual < 16) tamanhoAtual = 16;
+            if (tamanhoAtual > 34) tamanhoAtual = 34;
+            document.body.style.setProperty('--base-font-size', tamanhoAtual + 'px');
+        }
+
+        // Função para exibir mensagem de ajuda
+        function chamarAjuda() {
+            document.getElementById('help-message').style.display = 'block';
+            lerTexto("Cuidador acionado. Por favor, aguarde um momento.");
+        }
+
+        function fecharAjuda() {
+            document.getElementById('help-message').style.display = 'none';
+        }
+
+        // Função de Acessibilidade: Leitura de Tela (Text-to-Speech) nativa do navegador
+        function lerTela() {
+            const texto = "Bem-vindo ao Painel Conecta Melhor Idade. Toque no botão verde para ligar no WhatsApp, no botão azul para entrar na sala de reunião, ou no botão vermelho para chamar um cuidador.";
+            lerTexto(texto);
+        }
+
+        function lerTexto(mensagem) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Para leituras anteriores
+                const fala = new SpeechSynthesisUtterance(mensagem);
+                fala.lang = 'pt-BR';
+                fala.rate = 0.9; // Fala um pouco mais devagar para idosos
+                window.speechSynthesis.speak(fala);
+            } else {
+                alert("Seu navegador não suporta leitura de voz, mas os botões estão prontos para uso!");
+            }
+        }
+    </script>
+</body>
+</html>
